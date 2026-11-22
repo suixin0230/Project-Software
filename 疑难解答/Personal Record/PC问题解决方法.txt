@@ -81,3 +81,13 @@ dism /online /export-driver /destination:D:\qudong
 ②恢复（导入）驱动（假设驱动保存在 D:\qudong）
 Windows 11 新版：可在“设备管理器”中直接导入；也可以使用命令导入【dism /online /add-driver /driver:D:\qudong /recurse】
 Windows 10 及旧版系统：需要打开命令行，使用以下命令导入：【dism /online /add-driver /driver:D:\qudong /recurse】
+
+15.Windows开始搜索栏一直加载中/卡死解决办法：右键任务栏空白处/win键+R输入taskmgr.exe→打开任务管理器→结束searchhost.exe即可；
+
+16.host文件初始化命令：
+win＋R→输入cmd→按住Ctrl＋Shift＋Enter→以管理员身份运行，选择是→输入以下命令：
+for /f %P in ('dir %windir%\WinSxS\hosts /b /s') do copy %P %windir%\System32\drivers\etc & echo %P & Notepad %P
+
+17.Edge浏览器降级安装命令：
+win＋R→输入cmd→按住Ctrl＋Shift＋Enter→以管理员身份运行，选择是→输入以下命令：
+msiexec /I "下载的旧版Edge浏览器安装包路径" /qn ALLOWDOWNGRADE=1
